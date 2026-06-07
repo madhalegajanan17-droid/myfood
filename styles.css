@@ -1,0 +1,602 @@
+/* ==========================================================================
+   DESIGN SYSTEM, TOKENS & UTILITIES
+   ========================================================================== */
+:root {
+  /* Elegant dark mode color palette */
+  --bg-dark: #09090b;
+  --bg-card: #18181b;
+  --bg-card-hover: #27272a;
+  
+  /* Gold/Amber Accent color scheme */
+  --accent-gold: #d4af37;
+  --accent-gold-hover: #e5c158;
+  --accent-gradient: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+  --accent-glow: rgba(212, 175, 55, 0.15);
+  
+  /* Text colors */
+  --text-light: #f4f4f5;
+  --text-gray: #a1a1aa;
+  --text-muted: #71717a;
+  
+  /* Borders & Shadows */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(212, 175, 55, 0.3);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  
+  /* Border Radius & Transitions */
+  --radius: 12px;
+  --radius-sm: 6px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --nav-height: 80px;
+}
+/* ==========================================================================
+   BASE STYLES
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  transition: var(--transition);
+}
+hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 40px 0;
+}
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 100;
+  background-color: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+nav {
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav strong {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+  color: var(--text-light);
+}
+nav strong::after {
+  content: '.';
+  color: var(--accent-gold);
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+nav ul li a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-gray);
+  padding: 8px 0;
+  position: relative;
+}
+nav ul li a:hover {
+  color: var(--text-light);
+}
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-gold);
+  transition: var(--transition);
+}
+nav ul li a:hover::after {
+  width: 100%;
+}
+/* Specific styling for the Contact CTA link in Navigation */
+nav ul li a[href="#contact"] {
+  border: 1px solid var(--accent-gold);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  color: var(--accent-gold);
+  background-color: rgba(212, 175, 55, 0.02);
+}
+nav ul li a[href="#contact"]::after {
+  display: none;
+}
+nav ul li a[href="#contact"]:hover {
+  background-color: var(--accent-gold);
+  color: var(--bg-dark);
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    height: auto;
+    padding: 16px;
+  }
+  header {
+    height: auto;
+    position: relative;
+  }
+  nav ul {
+    margin-top: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+}
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+#home {
+  max-width: 1200px;
+  margin: 120px auto 40px;
+  padding: 60px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+#home::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+#home h1 {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: var(--text-light);
+  max-width: 800px;
+}
+#home h1::first-line {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#home p {
+  font-size: 1.1rem;
+  color: var(--text-gray);
+  max-width: 650px;
+  margin-bottom: 32px;
+}
+/* Button utility styling in Hero */
+#home button {
+  padding: 14px 28px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+#home a:first-child button {
+  background: var(--accent-gradient);
+  color: var(--bg-dark);
+  box-shadow: 0 4px 15px var(--accent-glow);
+  margin-right: 16px;
+}
+#home a:first-child button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+}
+#home a:last-child button {
+  border: 1px solid var(--border);
+  color: var(--text-light);
+}
+#home a:last-child button:hover {
+  border-color: var(--accent-gold);
+  background-color: rgba(255, 255, 255, 0.02);
+  transform: translateY(-2px);
+}
+@media (max-width: 640px) {
+  #home h1 {
+    font-size: 2.5rem;
+  }
+  #home button {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  #home a:first-child button {
+    margin-right: 0;
+  }
+}
+/* ==========================================================================
+   ABOUT & REWARDS SECTIONS
+   ========================================================================== */
+#about, #best-rewards {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 0 24px;
+  text-align: center;
+}
+#about h2, #best-rewards h2 {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--text-light);
+  margin-bottom: 16px;
+  position: relative;
+  display: inline-block;
+}
+#about h2::after, #best-rewards h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 2px;
+  background-color: var(--accent-gold);
+  margin: 8px auto 0;
+}
+#about p, #best-rewards p {
+  font-size: 1rem;
+  color: var(--text-gray);
+  line-height: 1.7;
+}
+/* ==========================================================================
+   CARD CONTAINER GRID LAYOUTS (Restaurants & Best Sellers)
+   ========================================================================== */
+#top-restaurants, #best-sellers {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 24px;
+}
+#top-restaurants h2, #best-sellers h2 {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 48px;
+  color: var(--text-light);
+}
+/* Main Grid Layout to align cards cleanly in 4 columns */
+#top-restaurants article, #best-sellers article {
+  display: inline-block; /* Reset fallback */
+}
+/* CSS Grid container overrides done dynamically by checking container patterns */
+#top-restaurants, #best-sellers {
+  display: flex;
+  flex-direction: column;
+}
+/* Grid wrapper for the articles */
+#top-restaurants, #best-sellers {
+  display: block;
+}
+/* Custom Grid class created for semantic markup */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  width: 100%;
+  margin-top: 24px;
+}
+@media (max-width: 1024px) {
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==========================================================================
+   RESTAURANT CARDS DESIGN
+   ========================================================================== */
+#top-restaurants article {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: var(--transition);
+}
+#top-restaurants article:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow);
+}
+#top-restaurants article img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+#top-restaurants article:hover img {
+  transform: scale(1.05);
+}
+/* Padding content inside card */
+#top-restaurants article h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--text-light);
+  padding: 20px 20px 8px;
+}
+#top-restaurants article p {
+  padding: 0 20px 12px;
+  font-size: 0.9rem;
+  color: var(--text-gray);
+  line-height: 1.5;
+}
+#top-restaurants article p:nth-of-type(1) {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--accent-gold);
+  padding-bottom: 4px;
+}
+#top-restaurants article button {
+  margin: auto 20px 20px;
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-align: center;
+}
+#top-restaurants article button:hover {
+  background-color: var(--accent-gold);
+  color: var(--bg-dark);
+  border-color: var(--accent-gold);
+}
+/* ==========================================================================
+   FOOD ITEM CARDS DESIGN (With requested structure order)
+   ========================================================================== */
+#best-sellers article {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  height: 100%;
+}
+#best-sellers article:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+/* Food card image placeholder */
+#best-sellers article img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: 20px;
+  background-color: #27272a;
+  border: 1px dashed rgba(212, 175, 55, 0.2);
+  transition: var(--transition);
+}
+#best-sellers article:hover img {
+  border-style: solid;
+  border-color: var(--accent-gold);
+}
+/* Food title below image */
+#best-sellers article h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+  color: var(--text-light);
+}
+/* Small paragraph below title */
+#best-sellers article p {
+  font-size: 0.85rem;
+  color: var(--text-gray);
+  margin-bottom: 20px;
+  line-height: 1.5;
+  flex-grow: 1; /* Pushes button to bottom */
+}
+/* Order button at the bottom */
+#best-sellers article button {
+  width: 100%;
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+#best-sellers article button:hover {
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: var(--bg-dark);
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+/* ==========================================================================
+   CONTACT SECTION & FORM
+   ========================================================================== */
+#contact {
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 0 24px;
+}
+#contact h2 {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  text-align: center;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+#contact > p {
+  text-align: center;
+  color: var(--text-gray);
+  margin-bottom: 40px;
+}
+form {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+form p {
+  margin-bottom: 24px;
+}
+form label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-gray);
+  display: block;
+  margin-bottom: 8px;
+}
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"] {
+  width: 100%;
+  background-color: rgba(9, 9, 11, 0.5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="tel"]:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  background-color: rgba(255, 255, 255, 0.02);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+form input[type="submit"] {
+  width: 100%;
+  background: var(--accent-gradient);
+  color: var(--bg-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+form input[type="submit"]:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+}
+@media (max-width: 480px) {
+  form {
+    padding: 24px;
+  }
+}
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
+footer {
+  background-color: #050507;
+  border-top: 1px solid var(--border);
+  padding: 60px 24px 40px;
+  text-align: center;
+}
+footer p:first-of-type {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+footer p:nth-of-type(2) {
+  font-size: 0.9rem;
+  color: var(--text-gray);
+  margin-bottom: 24px;
+}
+footer p:last-of-type {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+footer p last-of-type a {
+  display: inline-block;
+}
+footer img {
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.03);
+  padding: 6px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  filter: invert(85%) sepia(5%) saturate(100%) hue-rotate(180deg);
+}
+footer a:hover img {
+  border-color: var(--accent-gold);
+  background-color: rgba(212, 175, 55, 0.05);
+  transform: translateY(-3px);
+  filter: none; /* Shows official logo colors on hover */
+}
